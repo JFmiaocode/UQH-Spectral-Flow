@@ -35,15 +35,15 @@ the exact times in the paper.
 Run MPB only, QPB only, or both:
 
 ```matlab
-demo\\\\\\\_UQH('MPB')
-demo\\\\\\\_UQH('QPB')
-demo\\\\\\\_UQH('both')
+demo_UQH('MPB')
+demo_UQH('QPB')
+demo_UQH('both')
 ```
 
 For a specified matrix size, angular tolerance and random seed:
 
 ```matlab
-\\\\\\\[lambda,T,gamma,sigma] = demo\\\\\\\_UQH('both',64,1e-10,1);
+[lambda,T,gamma,sigma] = demo_UQH('both',64,1e-10,1);
 ```
 
 The demo constructs a matrix with prescribed standard right eigenvalues,
@@ -70,7 +70,7 @@ For other sizes or all four sizes considered in Section 7.4:
 
 ```matlab
 demo74(1024)
-demo74(\\\\\\\[512 1024 2048 4096])
+demo74([512 1024 2048 4096])
 ```
 
 Each method is executed once at each requested size: Complex-Eig, Q-QR,
@@ -82,18 +82,18 @@ deflation tolerance is 10\*eps, with exceptional shifts enabled (period
 12) and at most 200 sweeps per block.
 
 The demo uses the first-run seed rule of the original experiment:
-`20261224+100\\\\\\\*round(log2(n))+1`. It runs directly in the current MATLAB
+`20261224+100*round(log2(n))+1`. It runs directly in the current MATLAB
 session, without additional warm-up solves or external worker processes.
 The timed portion includes representation assembly, solver preprocessing
 and ordered spectrum output, but excludes random test generation and
 result-file I/O.
 
 The demo reports execution times, speedups relative to QPB, and agreement
-with Complex-Eig. Results are saved in `Section\\\\\\\_7\\\\\\\_4\\\\\\\_single\\\\\\\_run/`:
+with Complex-Eig. Results are saved in `Section_7_4_single_run/`:
 
-* `Single\\\\\\\_run\\\\\\\_times.csv`: execution times and speedups.
-* `Single\\\\\\\_run\\\\\\\_diagnostics.csv`: solver status and numerical diagnostics.
-* `Single\\\\\\\_run\\\\\\\_results.mat`: computed spectra and solver information.
+* `Single_run_times.csv`: execution times and speedups.
+* `Single_run_diagnostics.csv`: solver status and numerical diagnostics.
+* `Single_run_results.mat`: computed spectra and solver information.
 
 Differences from Complex-Eig are numerical comparisons, not certified
 errors. Unavailable timing or spectrum comparisons are indicated by NaN.
@@ -106,13 +106,13 @@ The public functions are named `MPB.m` and `QPB.m`, matching the
 algorithm names in the manuscript.
 
 ```matlab
-uqh\\\\\\\_setup;
-\\\\\\\[gamma,sigma] = generate\\\\\\\_random\\\\\\\_uqh(128,1);
+uqh_setup;
+[gamma,sigma] = generate_random_uqh(128,1);
 opt = struct('Sigma',sigma,'Driver','shared','BatchSize',256);
 tol = 1e-10;
 
-\\\\\\\[lambdaMPB,infoMPB] = MPB(gamma,tol,'positive',opt);
-\\\\\\\[lambdaQPB,infoQPB] = QPB(gamma,tol,'positive',opt);
+[lambdaMPB,infoMPB] = MPB(gamma,tol,'positive',opt);
+[lambdaQPB,infoQPB] = QPB(gamma,tol,'positive',opt);
 ```
 
 The input `gamma` is an n-by-4 real array in the order \[real, i, j, k].
@@ -133,8 +133,8 @@ finite-precision accuracy guarantee.
 The direct spectral count interface is:
 
 ```matlab
-p = uqh\\\\\\\_prepare\\\\\\\_count(gamma,'QPB','positive',opt);
-J = uqh\\\\\\\_eval\\\\\\\_count(p,\\\\\\\[pi/4,pi/2,3\\\\\\\*pi/4]);
+p = uqh_prepare_count(gamma,'QPB','positive',opt);
+J = uqh_eval_count(p,[pi/4,pi/2,3*pi/4]);
 ```
 
 Query angles must lie strictly in (0, pi). Real endpoints are handled
@@ -149,8 +149,8 @@ half-plane and averaged in pairs.
 **Q-QR.** This is an independent, eigenvalues-only MATLAB implementation
 based on the published algorithm of:
 
-> Z. Jia, M. Wei, M.-X. Zhao, and Y. Chen, \\\\\\\*A new real
-> structure-preserving quaternion QR algorithm\\\\\\\*, Journal of Computational
+> Z. Jia, M. Wei, M.-X. Zhao, and Y. Chen, *A new real
+> structure-preserving quaternion QR algorithm*, Journal of Computational
 > and Applied Mathematics, 343 (2018), pp. 26–48.
 > https://doi.org/10.1016/j.cam.2018.04.019
 
@@ -163,13 +163,13 @@ a full dense complex eigensolver.
 
 |Path|Purpose|
 |-|-|
-|`demo\\\\\\\_UQH.m`|standalone example for MPB and QPB|
+|`demo_UQH.m`|standalone example for MPB and QPB|
 |`demo74.m`|single-run comparison of four methods|
-|`uqh\\\\\\\_setup.m`|set MATLAB search paths|
+|`uqh_setup.m`|set MATLAB search paths|
 |`proposed/`|MPB, QPB and shared spectral counting and bisection|
 |`baselines/`|Complex-Eig and independent Q-QR implementation|
 |`utilities/`|test generators and representation/solver helpers|
-|`selftest\\\\\\\_uqh.m`|optional regression checks (not a timing demo)|
+|`selftest_uqh.m`|optional regression checks (not a timing demo)|
 
 ## Citation
 
