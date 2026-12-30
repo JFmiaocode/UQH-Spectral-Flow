@@ -166,9 +166,9 @@ a full dense complex eigensolver.
 |`demo_UQH.m`|standalone example for MPB and QPB|
 |`demo74.m`|single-run comparison of four methods|
 |`uqh_setup.m`|set MATLAB search paths|
-|`proposed/`|MPB, QPB and shared spectral counting and bisection|
-|`baselines/`|Complex-Eig and independent Q-QR implementation|
-|`utilities/`|test generators and representation/solver helpers|
+|`proposed`|MPB, QPB and shared spectral counting and bisection|
+|`baselines`|Complex-Eig and independent Q-QR implementation|
+|`utilities`|test generators and representation/solver helpers|
 |`selftest_uqh.m`|optional regression checks (not a timing demo)|
 
 ## Citation
