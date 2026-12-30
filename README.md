@@ -178,5 +178,3 @@ paper:
 
 *Jifei Miao and Michael K. Ng, ''Unitary Quaternion Hessenberg Eigenvalue Problems: A Spectral Flow Approach''*.
 
-For Q-QR, please also cite Jia et al. (2018), as listed above.
-
